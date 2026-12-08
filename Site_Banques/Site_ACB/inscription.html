@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte — ACB</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="nav">
+        <a class="nav-logo" href="index.html">ACB <span>· Agence des Comptes Bancaires</span></a>
+        <button class="nav-burger" aria-label="Menu">☰</button>
+        <div class="nav-liens">
+            <a href="index.html">Accueil</a>
+            <a href="a-propos.html">À propos</a>
+            <a href="partenaires.html">Nos partenaires</a>
+            <a href="services.html">Nos services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-session" id="nav-session"></div>
+    </nav>
+
+    <main style="max-width:560px">
+        <h1>Créer un compte</h1>
+        <p class="vide">Gratuit, avec la Carte Classique incluse. Vos codes bancaires (12 chiffres, 3 chiffres et code de confirmation) seront générés automatiquement.</p>
+        <div class="bloc">
+            <form id="form-inscription">
+                <div class="champ">
+                    <label for="ins-identifiant">Identifiant</label>
+                    <input type="text" id="ins-identifiant" autocomplete="username" required>
+                </div>
+                <div class="champ">
+                    <label for="ins-nom">Nom</label>
+                    <input type="text" id="ins-nom" required>
+                </div>
+                <div class="champ">
+                    <label for="ins-prenom">Prénom</label>
+                    <input type="text" id="ins-prenom" required>
+                </div>
+                <div class="champ">
+                    <label for="ins-naissance">Date de naissance</label>
+                    <input type="date" id="ins-naissance" required>
+                </div>
+                <div class="champ">
+                    <label for="ins-email">Adresse électronique</label>
+                    <input type="email" id="ins-email" required>
+                </div>
+                <div class="champ">
+                    <label for="ins-pays">Pays de localisation</label>
+                    <input type="text" id="ins-pays" required>
+                </div>
+                <div class="champ">
+                    <label for="ins-continent">Continent de localisation</label>
+                    <select id="ins-continent">
+                        <option>Skarn</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+                <div class="champ">
+                    <label for="ins-devise">Devise de préférence</label>
+                    <select id="ins-devise"></select>
+                </div>
+                <div class="champ">
+                    <label for="ins-motdepasse">Mot de passe (6 caractères minimum)</label>
+                    <input type="password" id="ins-motdepasse" autocomplete="new-password" required>
+                </div>
+                <div class="champ">
+                    <label for="ins-motdepasse2">Confirmer le mot de passe</label>
+                    <input type="password" id="ins-motdepasse2" autocomplete="new-password" required>
+                </div>
+                <p id="inscription-erreur" class="erreur" hidden></p>
+                <div><button type="submit" class="btn">Créer mon compte</button></div>
+            </form>
+        </div>
+        <p>Déjà client ? <a href="connexion.html">Connectez-vous</a>.</p>
+    </main>
+
+    <footer>
+        <p>ACB — Agence des Comptes Bancaires · Skarn</p>
+        <p><a href="services.html">Nos services</a> · <a href="partenaires.html">Nos partenaires</a> · <a href="contact.html">Nous contacter</a></p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/dev.js"></script>
+    <script src="js/cartes.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        const selectDevise = document.getElementById("ins-devise");
+        DEVISES.forEach(d => {
+            const option = document.createElement("option");
+            option.value = d.code;
+            option.textContent = d.nom + " (" + d.symbole + ")";
+            selectDevise.appendChild(option);
+        });
+    </script>
+</body>
+</html>
