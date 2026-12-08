@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Se connecter — ACB</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="nav">
+        <a class="nav-logo" href="index.html">ACB <span>· Agence des Comptes Bancaires</span></a>
+        <button class="nav-burger" aria-label="Menu">☰</button>
+        <div class="nav-liens">
+            <a href="index.html">Accueil</a>
+            <a href="a-propos.html">À propos</a>
+            <a href="partenaires.html">Nos partenaires</a>
+            <a href="services.html">Nos services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-session" id="nav-session"></div>
+    </nav>
+
+    <main style="max-width:480px">
+        <h1>Se connecter</h1>
+        <p class="vide">Compte de démonstration : identifiant <strong>demo</strong>, mot de passe <strong>demo1234</strong>.</p>
+        <div class="bloc">
+            <form id="form-connexion">
+                <div class="champ">
+                    <label for="connexion-identifiant">Identifiant</label>
+                    <input type="text" id="connexion-identifiant" autocomplete="username" required>
+                </div>
+                <div class="champ">
+                    <label for="connexion-motdepasse">Mot de passe</label>
+                    <input type="password" id="connexion-motdepasse" autocomplete="current-password" required>
+                </div>
+                <p id="connexion-erreur" class="erreur" hidden></p>
+                <div><button type="submit" class="btn">Se connecter</button></div>
+            </form>
+        </div>
+        <p>Pas encore de compte ? <a href="inscription.html">Créez-en un gratuitement</a>.</p>
+    </main>
+
+    <footer>
+        <p>ACB — Agence des Comptes Bancaires · Skarn</p>
+        <p><a href="services.html">Nos services</a> · <a href="partenaires.html">Nos partenaires</a> · <a href="contact.html">Nous contacter</a></p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/dev.js"></script>
+    <script src="js/cartes.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

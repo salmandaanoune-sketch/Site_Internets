@@ -1,0 +1,254 @@
+{
+    "meta": {
+        "description": "Base de données centrale de l'Agence des Comptes Bancaires (ACB). Fichier partagé entre plusieurs sites : les clés 'banques', 'cartes', 'devises' et 'parametres' sont les données de référence. Les 'utilisateurs' sont mis à jour par le site.",
+        "version": 1,
+        "deviseReference": "EUR"
+    },
+    "banques": [
+        {
+            "nom": "Banque Royale de l'Arspe",
+            "pays": "Arspe",
+            "continent": "Skarn",
+            "devise": "MRA",
+            "url": "",
+            "partenairePrincipal": true
+        },
+        {
+            "nom": "Crédit Solstème",
+            "pays": "Solstème",
+            "continent": "Skarn",
+            "devise": "SOL",
+            "url": "",
+            "partenairePrincipal": true
+        },
+        {
+            "nom": "Obscurcimium Trust",
+            "pays": "Terres Obscures",
+            "continent": "Skarn",
+            "devise": "OBC",
+            "url": "",
+            "partenairePrincipal": true
+        },
+        {
+            "nom": "Banque d'Ilirea",
+            "pays": "Ilirea",
+            "continent": "Skarn",
+            "devise": "ILI",
+            "url": "",
+            "partenairePrincipal": true
+        },
+        {
+            "nom": "Neist Bank",
+            "pays": "Neist",
+            "continent": "Skarn",
+            "devise": "NEI",
+            "url": "",
+            "partenairePrincipal": false
+        },
+        {
+            "nom": "Wiskl Savings",
+            "pays": "Wiskland",
+            "continent": "Skarn",
+            "devise": "WIS",
+            "url": "",
+            "partenairePrincipal": false
+        },
+        {
+            "nom": "Banque Mislov & Fils",
+            "pays": "Mislovie",
+            "continent": "Skarn",
+            "devise": "MIS",
+            "url": "",
+            "partenairePrincipal": false
+        },
+        {
+            "nom": "Trésor Couronné",
+            "pays": "Couronne Royale",
+            "continent": "Skarn",
+            "devise": "CRY",
+            "url": "",
+            "partenairePrincipal": false
+        },
+        {
+            "nom": "Banque Républicaine",
+            "pays": "République Libre",
+            "continent": "Skarn",
+            "devise": "MRP",
+            "url": "",
+            "partenairePrincipal": false
+        },
+        {
+            "nom": "Comptoir du Sang Brut",
+            "pays": "Marchés du Sud",
+            "continent": "Skarn",
+            "devise": "CSB",
+            "url": "",
+            "partenairePrincipal": false
+        },
+        {
+            "nom": "Banque Marine de Solstème",
+            "pays": "Côte Marinienne",
+            "continent": "Skarn",
+            "devise": "SLM",
+            "url": "",
+            "partenairePrincipal": false
+        }
+    ],
+    "cartes": [
+        {
+            "type": "Carte Classique",
+            "classe": "carte-classique",
+            "couleur": "#3b4a5f",
+            "coutImmediat": 0,
+            "coutMensuel": 0,
+            "empruntMaxSansDossier": 12000,
+            "tauxEmprunt": 3,
+            "nbEpargnes": 1,
+            "assuranceAchats": "Non",
+            "tauxAssurance": 0,
+            "plafond30j": 25000
+        },
+        {
+            "type": "Carte Bronze",
+            "classe": "carte-bronze",
+            "couleur": "#8c5a2b",
+            "coutImmediat": 150,
+            "coutMensuel": 5,
+            "empruntMaxSansDossier": 15000,
+            "tauxEmprunt": 3,
+            "nbEpargnes": 1,
+            "assuranceAchats": "Non",
+            "tauxAssurance": 0,
+            "plafond30j": 50000
+        },
+        {
+            "type": "Carte Argent",
+            "classe": "carte-argent",
+            "couleur": "#9aa3ad",
+            "coutImmediat": 500,
+            "coutMensuel": 10,
+            "empruntMaxSansDossier": 25000,
+            "tauxEmprunt": 2.9,
+            "nbEpargnes": 1,
+            "assuranceAchats": "Non",
+            "tauxAssurance": 0,
+            "plafond30j": 100000
+        },
+        {
+            "type": "Carte Or",
+            "classe": "carte-or",
+            "couleur": "#c9a227",
+            "coutImmediat": 2500,
+            "coutMensuel": 25,
+            "empruntMaxSansDossier": 250000,
+            "tauxEmprunt": 2.8,
+            "nbEpargnes": 1,
+            "assuranceAchats": "Oui à hauteur de 50%",
+            "tauxAssurance": 50,
+            "plafond30j": 1000000
+        },
+        {
+            "type": "Carte Diamant",
+            "classe": "carte-diamant",
+            "couleur": "#7fd8e8",
+            "coutImmediat": 12000,
+            "coutMensuel": 150,
+            "empruntMaxSansDossier": 1000000,
+            "tauxEmprunt": 2.7,
+            "nbEpargnes": 2,
+            "assuranceAchats": "Oui à hauteur de 100%",
+            "tauxAssurance": 100,
+            "plafond30j": 10000000
+        },
+        {
+            "type": "Carte de Skarn",
+            "classe": "carte-skarn",
+            "couleur": "#5b2a86",
+            "coutImmediat": 50000,
+            "coutMensuel": 500,
+            "empruntMaxSansDossier": 25000000,
+            "tauxEmprunt": 2.5,
+            "nbEpargnes": 5,
+            "assuranceAchats": "Oui, à hauteur de 120%",
+            "tauxAssurance": 120,
+            "plafond30j": 500000000
+        }
+    ],
+    "parametres": {
+        "epargne": {
+            "placementMinimum": 100,
+            "placementMaximum": 230000,
+            "tauxInteretAnnuel": 3.2,
+            "retraitAutorise": true
+        },
+        "prets": {
+            "dossierRequisAuDelaDe": "empruntMaxSansDossier de la carte"
+        }
+    },
+    "utilisateurs": [
+        {
+            "id": "u_demonstration",
+            "identifiant": "demo",
+            "motDePasse": "demo1234",
+            "nom": "Vantern",
+            "prenom": "Elias",
+            "dateNaissance": "1994-06-12",
+            "code12": "453912874506",
+            "code3": "728",
+            "codeConfirmation": "AKR417",
+            "email": "elias.vantern@skarn.example",
+            "pays": "Ilirea",
+            "continent": "Skarn",
+            "devise": "EUR",
+            "solde": 12500.75,
+            "carte": "Carte Classique",
+            "epargnes": [
+                {
+                    "id": "ep_1",
+                    "montant": 1500,
+                    "datePlacement": "2025-01-10T10:00:00.000Z",
+                    "interetsCumules": 0
+                }
+            ],
+            "prets": [
+                {
+                    "id": "pr_1",
+                    "montant": 5000,
+                    "taux": 3,
+                    "date": "2025-02-03T09:30:00.000Z",
+                    "statut": "accorde"
+                }
+            ],
+            "operations": [
+                {
+                    "id": "op_1",
+                    "date": "2025-02-03T09:30:00.000Z",
+                    "libelle": "Prêt accordé (5 000 € à 3%)",
+                    "montant": 5000,
+                    "categorie": "pret"
+                },
+                {
+                    "id": "op_2",
+                    "date": "2025-01-10T10:00:00.000Z",
+                    "libelle": "Placement à l'épargne",
+                    "montant": -1500,
+                    "categorie": "epargne"
+                },
+                {
+                    "id": "op_3",
+                    "date": "2025-01-02T18:22:00.000Z",
+                    "libelle": "Salaire - Guilde des Comptables",
+                    "montant": 3200,
+                    "categorie": "virement"
+                },
+                {
+                    "id": "op_4",
+                    "date": "2024-12-24T20:05:00.000Z",
+                    "libelle": "Achat - Marché d'Ilirea",
+                    "montant": -87.4,
+                    "categorie": "paiement"
+                }
+            ]
+        }
+    ]
+}
