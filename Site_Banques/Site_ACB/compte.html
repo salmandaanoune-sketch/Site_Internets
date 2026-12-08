@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon compte — ACB</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="nav">
+        <a class="nav-logo" href="index.html">ACB <span>· Agence des Comptes Bancaires</span></a>
+        <button class="nav-burger" aria-label="Menu">☰</button>
+        <div class="nav-liens">
+            <a href="index.html">Accueil</a>
+            <a href="a-propos.html">À propos</a>
+            <a href="partenaires.html">Nos partenaires</a>
+            <a href="services.html">Nos services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-session"></div>
+    </nav>
+
+    <main>
+        <div class="compte-tete">
+            <h1>Mon espace ACB</h1>
+            <div>
+                <button id="btn-export" class="btn btn-petit btn-secondaire">Exporter les données (JSON)</button>
+                <button id="btn-deconnexion" class="btn btn-petit btn-danger">Se déconnecter</button>
+            </div>
+        </div>
+
+        <div class="onglets">
+            <button class="onglet actif" data-onglet="accueil">Accueil</button>
+            <button class="onglet" data-onglet="profil">Mon profil</button>
+            <button class="onglet" data-onglet="epargne">Épargne</button>
+            <button class="onglet" data-onglet="pret">Prêt</button>
+            <button class="onglet" data-onglet="carte">Ma carte</button>
+            <button class="onglet" data-onglet="changer">Changer de carte</button>
+        </div>
+
+        <!-- Accueil -->
+        <section class="panneau" id="panneau-accueil">
+            <h2 id="accueil-bonjour"></h2>
+            <div class="statistiques">
+                <div class="stat">
+                    <div class="vide">Solde disponible</div>
+                    <div class="valeur" id="accueil-solde"></div>
+                </div>
+                <div class="stat">
+                    <div class="vide">Épargne totale</div>
+                    <div class="valeur" id="accueil-epargne"></div>
+                </div>
+                <div class="stat">
+                    <div class="vide">Ma carte</div>
+                    <div class="valeur" id="accueil-carte" style="font-size:1rem"></div>
+                </div>
+            </div>
+            <div class="bloc">
+                <h3>Dernières opérations</h3>
+                <ul class="liste-operations" id="accueil-operations"></ul>
+            </div>
+        </section>
+
+        <!-- Profil -->
+        <section class="panneau" id="panneau-profil" hidden>
+            <h2>Mes informations personnelles</h2>
+            <p class="vide">Votre solde, vos codes bancaires et votre identifiant ne sont pas modifiables ici.</p>
+            <form id="form-profil" class="bloc">
+                <div class="champ"><label for="pr-identifiant">Identifiant (non modifiable)</label>
+                    <input type="text" id="pr-identifiant" disabled></div>
+                <div class="grille">
+                    <div class="champ"><label for="pr-nom">Nom</label><input type="text" id="pr-nom" required></div>
+                    <div class="champ"><label for="pr-prenom">Prénom</label><input type="text" id="pr-prenom" required></div>
+                </div>
+                <div class="grille">
+                    <div class="champ"><label for="pr-naissance">Date de naissance</label><input type="date" id="pr-naissance" required></div>
+                    <div class="champ"><label for="pr-email">Adresse électronique</label><input type="email" id="pr-email" required></div>
+                </div>
+                <div class="grille">
+                    <div class="champ"><label for="pr-pays">Pays</label><input type="text" id="pr-pays" required></div>
+                    <div class="champ"><label for="pr-continent">Continent</label>
+                        <select id="pr-continent"><option>Skarn</option><option>Autre</option></select></div>
+                </div>
+                <div class="champ"><label for="pr-devise">Devise de préférence</label>
+                    <select id="pr-devise"></select></div>
+                <div class="grille">
+                    <div class="champ"><label for="pr-code12">Code à 12 chiffres (non modifiable)</label>
+                        <input type="text" id="pr-code12" disabled></div>
+                    <div class="champ"><label for="pr-code3">Code à 3 chiffres (non modifiable)</label>
+                        <input type="text" id="pr-code3" disabled></div>
+                </div>
+                <div class="champ"><label for="pr-solde">Solde (non modifiable)</label>
+                    <input type="text" id="pr-solde" disabled></div>
+                <div class="champ"><label for="pr-motdepasse">Nouveau mot de passe (laisser vide pour ne pas changer)</label>
+                    <input type="password" id="pr-motdepasse" autocomplete="new-password"></div>
+                <p id="profil-message" class="succes"></p>
+                <div><button type="submit" class="btn">Enregistrer mes informations</button></div>
+            </form>
+        </section>
+
+        <!-- Épargne -->
+        <section class="panneau" id="panneau-epargne" hidden>
+            <h2>Mon épargne</h2>
+            <p id="epargne-regles" class="vide"></p>
+            <form id="form-epargne" class="bloc">
+                <div class="champ">
+                    <label for="ep-montant">Montant à placer (en €)</label>
+                    <input type="number" id="ep-montant" min="100" max="230000" step="0.01" required>
+                </div>
+                <p id="epargne-message" class="message"></p>
+                <div><button type="submit" class="btn">Placer à l'épargne</button></div>
+            </form>
+            <h3>Mes placements</h3>
+            <div id="epargne-liste"></div>
+        </section>
+
+        <!-- Prêt -->
+        <section class="panneau" id="panneau-pret" hidden>
+            <h2>Contracter un prêt</h2>
+            <p id="pret-regles" class="vide"></p>
+            <form id="form-pret" class="bloc">
+                <div class="champ">
+                    <label for="pret-montant">Montant souhaité (en €)</label>
+                    <input type="number" id="pret-montant" min="1" step="0.01" required>
+                </div>
+                <p id="pret-message" class="message"></p>
+                <div><button type="submit" class="btn">Demander ce prêt</button></div>
+            </form>
+            <h3>Mes prêts</h3>
+            <div id="pret-liste"></div>
+        </section>
+
+        <!-- Ma carte -->
+        <section class="panneau" id="panneau-carte" hidden>
+            <h2>Ma carte bancaire</h2>
+            <div class="carte-bancaire" id="carte-visuelle">
+                <div class="carte-haut">
+                    <span class="carte-type" id="carte-type"></span>
+                    <div class="carte-puce"></div>
+                </div>
+                <div class="carte-numero" id="carte-numero"></div>
+                <div class="carte-bas">
+                    <span id="carte-titulaire"></span>
+                    <span id="carte-expiration"></span>
+                    <span><span class="carte-cvv-label">CVV</span><br><strong id="carte-cvv"></strong></span>
+                </div>
+            </div>
+            <div class="bloc">
+                <h3>Caractéristiques</h3>
+                <ul id="carte-infos"></ul>
+            </div>
+            <div class="bloc">
+                <h3>Code de confirmation (sécurité renforcée)</h3>
+                <p class="vide">Chaque caractère ne s'affiche que 3 secondes après un clic. Pour déverrouiller
+                ce code, votre identifiant et votre mot de passe sont exigés, même si vous êtes déjà connecté.</p>
+                <form id="form-securite">
+                    <div class="grille">
+                        <div class="champ"><label for="sec-identifiant">Identifiant</label>
+                            <input type="text" id="sec-identifiant" autocomplete="username"></div>
+                        <div class="champ"><label for="sec-motdepasse">Mot de passe</label>
+                            <input type="password" id="sec-motdepasse" autocomplete="current-password"></div>
+                    </div>
+                    <div class="caracteres-code" id="code-caracteres"></div>
+                    <p id="securite-message" class="message"></p>
+                    <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                        <button type="submit" class="btn">Déverrouiller le code</button>
+                        <button type="button" id="btn-code-verrouiller" class="btn btn-secondaire">Reverrouiller</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Changer de carte -->
+        <section class="panneau" id="panneau-changer" hidden>
+            <h2>Changer de carte</h2>
+            <p class="vide">Le coût immédiat de la nouvelle carte est débité de votre solde lors du changement.</p>
+            <p id="changement-message" class="message"></p>
+            <div class="grille" id="cartes-liste"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>ACB — Agence des Comptes Bancaires · Skarn</p>
+        <p><a href="services.html">Nos services</a> · <a href="partenaires.html">Nos partenaires</a> · <a href="contact.html">Nous contacter</a></p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/dev.js"></script>
+    <script src="js/cartes.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/compte.js"></script>
+    <script>
+        const optionsDevise = document.getElementById("pr-devise");
+        DEVISES.forEach(d => {
+            const option = document.createElement("option");
+            option.value = d.code;
+            option.textContent = d.nom + " (" + d.symbole + ")";
+            optionsDevise.appendChild(option);
+        });
+    </script>
+</body>
+</html>

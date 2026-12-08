@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — ACB</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="nav">
+        <a class="nav-logo" href="index.html">ACB <span>· Agence des Comptes Bancaires</span></a>
+        <button class="nav-burger" aria-label="Menu">☰</button>
+        <div class="nav-liens">
+            <a href="index.html">Accueil</a>
+            <a href="a-propos.html">À propos</a>
+            <a href="partenaires.html">Nos partenaires</a>
+            <a href="services.html">Nos services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="nav-session" id="nav-session"></div>
+    </nav>
+
+    <main>
+        <h1>Nous contacter</h1>
+        <p>
+            Une question sur votre compte, un projet d'emprunt, une envie de devenir banque
+            partenaire ? Écrivez-nous ou passez dans l'un de nos salons de conseil répartis
+            sur tout Skarn.
+        </p>
+
+        <div class="grille">
+            <div class="bloc">
+                <h3>📬 Par courrier électronique</h3>
+                <p><a href="mailto:contact@acb.skarn">contact@acb.skarn</a></p>
+                <p>Réponse sous 2 jours ouvrés.</p>
+            </div>
+            <div class="bloc">
+                <h3>🏛️ Salons de conseil</h3>
+                <p>Plusieurs dizaines de salons répartis sur l'ensemble du continent de Skarn.
+                L'annexe principale se trouve à Ilirea.</p>
+            </div>
+        </div>
+
+        <div class="bloc">
+            <h3>Formulaire de contact</h3>
+            <form id="form-contact">
+                <div class="champ">
+                    <label for="ct-nom">Nom complet</label>
+                    <input type="text" id="ct-nom" required>
+                </div>
+                <div class="champ">
+                    <label for="ct-email">Adresse électronique</label>
+                    <input type="email" id="ct-email" required>
+                </div>
+                <div class="champ">
+                    <label for="ct-sujet">Sujet</label>
+                    <select id="ct-sujet">
+                        <option>Question sur mon compte</option>
+                        <option>Emprunt / épargne</option>
+                        <option>Devenir banque partenaire</option>
+                        <option>Signaler un problème de sécurité</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+                <div class="champ">
+                    <label for="ct-message">Message</label>
+                    <textarea id="ct-message" rows="6" required
+                        style="background:var(--fond);border:1px solid var(--bordure);color:var(--texte);padding:0.6rem 0.8rem;border-radius:8px;font-family:inherit;font-size:1rem"></textarea>
+                </div>
+                <div><button type="submit" class="btn">Envoyer le message</button></div>
+            </form>
+            <p id="contact-confirmation" class="succes" hidden style="margin-top:1rem">
+                ✔ Message bien reçu ! Notre équipe vous répondra à l'adresse indiquée.
+            </p>
+        </div>
+    </main>
+
+    <footer>
+        <p>ACB — Agence des Comptes Bancaires · Skarn</p>
+        <p><a href="services.html">Nos services</a> · <a href="partenaires.html">Nos partenaires</a> · <a href="contact.html">Nous contacter</a></p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
